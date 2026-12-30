@@ -107,7 +107,7 @@ const earlierProjects = [
     tags: ["Three.js", "React", "TypeScript"],
     image: "/projects/3disland.webp",
     imageAlt: "3D Island interactive scene with floating island and sky",
-    demoUrl: "https://3-d-island-sigma.vercel.app",
+    demoUrl: "https://3-d-island-viktorlyts-projects.vercel.app",
     codeUrl: "https://github.com/viktorlyt/3DIsland",
   },
 ];
