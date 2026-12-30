@@ -53,6 +53,17 @@ export const metadata: Metadata = {
   },
 };
 
+const themeScript = `
+(function() {
+  var stored = localStorage.getItem('theme');
+  var theme = stored === 'light' || stored === 'dark' ? stored : null;
+  if (!theme) {
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.classList.add(theme);
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -64,6 +75,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
