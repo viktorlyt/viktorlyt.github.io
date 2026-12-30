@@ -39,6 +39,14 @@ export const metadata: Metadata = {
     siteName: "Viktor Lytvynenko",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "https://viktorlyt.github.io/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Viktor Lytvynenko - Senior Full-Stack Developer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -46,6 +54,7 @@ export const metadata: Metadata = {
     description:
       "Full-stack developer building web apps with TypeScript, Node.js, NestJS, Vue, React, Next.js, and PostgreSQL.",
     creator: "@viktorlyt1",
+    images: ["https://viktorlyt.github.io/og-image.png"],
   },
   robots: {
     index: true,
