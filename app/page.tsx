@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons";
 import { ProjectCard } from "@/components/project-card";
 import { ClientWorkCard } from "@/components/client-work-card";
@@ -127,32 +128,47 @@ export default function Home() {
         {/* Hero */}
         <section className="py-20 sm:py-28">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
-              Viktor Lytvynenko
-            </h1>
-            <p className="mt-4 text-xl sm:text-2xl text-gray-600 dark:text-gray-300">
-              Senior Full-Stack Developer
-            </p>
-            <p className="mt-1 text-lg text-gray-500 dark:text-gray-400">
-              Calgary, Canada
-            </p>
-            <p className="mt-6 text-gray-600 dark:text-gray-400 max-w-2xl">
-              TypeScript, Node.js, NestJS, Vue, React, Next.js, PostgreSQL.
-              Open-source developer tools.
-            </p>
-            <div className="mt-8 flex gap-4">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
-                  aria-label={link.name}
-                >
-                  <link.icon className="w-6 h-6" />
-                </a>
-              ))}
+            <div className="flex flex-col sm:flex-row sm:items-start sm:gap-8">
+              <div className="mb-6 sm:mb-0 sm:flex-shrink-0">
+                <Image
+                  src="/avatar.webp"
+                  alt="Viktor Lytvynenko"
+                  width={144}
+                  height={144}
+                  className="rounded-full w-28 h-28 sm:w-36 sm:h-36 object-cover"
+                  priority
+                  unoptimized
+                />
+              </div>
+              <div>
+                <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white tracking-tight">
+                  Viktor Lytvynenko
+                </h1>
+                <p className="mt-4 text-xl sm:text-2xl text-gray-600 dark:text-gray-300">
+                  Senior Full-Stack Developer
+                </p>
+                <p className="mt-1 text-lg text-gray-500 dark:text-gray-400">
+                  Calgary, Canada
+                </p>
+                <p className="mt-6 text-gray-600 dark:text-gray-400 max-w-2xl">
+                  TypeScript, Node.js, NestJS, Vue, React, Next.js, PostgreSQL.
+                  Open-source developer tools.
+                </p>
+                <div className="mt-8 flex gap-4">
+                  {socialLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                      aria-label={link.name}
+                    >
+                      <link.icon className="w-6 h-6" />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
